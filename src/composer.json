@@ -7,7 +7,7 @@
         "ext-mysqli": "*",
         "ext-mbstring": "*",
         "ext-curl": "*",
-        "gelembjuk/php-easy-app": "^v0.3",
+        "gelembjuk/php-easy-app": "^v0.4",
         "gelembjuk/db": "^2.0",
         "smarty/smarty": "^5.4",
         "monolog/monolog": "^3.9",

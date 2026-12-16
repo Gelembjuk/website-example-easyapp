@@ -96,7 +96,8 @@ no cron. `notify()` never breaks a page; a failure is logged.
 
 ## Security, in short
 
-Sessions only when needed (reading the site sets no cookie); HttpOnly + SameSite=Lax cookie;
+Sessions only when needed (reading the site sets no cookie); HttpOnly + SameSite=Lax cookie, a new
+session id at sign-in; only real endpoint methods answer (EasyApp 0.4), the `do*` commands only from `cli.php`;
 CSRF on every POST; passwords with `password_hash`; tokens stored as sha256; 5 wrong passwords =
 15 min lock; the reset form does not reveal who has an account; uploads checked as real pictures,
 random names, nothing executable in `public/media/`; `.htaccess` denies the code folders when the

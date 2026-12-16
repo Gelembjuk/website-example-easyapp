@@ -511,6 +511,29 @@ t('deploy-hook', function () {
     ok($r->code === 200 && $r->has('compiled templates cleared'), 'the right token migrates and clears the template cache', $r->body);
 });
 
+t('framework', function () {
+    // only a controller's own endpoint methods answer, never the framework's helpers
+    foreach (['/cart/ownname/', '/cart/userid/', '/cart/instance/', '/contact/defaultauthexceptionredirecturl/'] as $p) {
+        eq(get('anon', $p)->code, 404, "GET $p is 404");
+    }
+    // DO (the cli.php commands) is refused from the web
+    // (405 from the framework; PHP's own test server already refuses an unknown method with 501)
+    $do = http('anon', 'DO', '/cli/status/')->code;
+    ok(in_array($do, [405, 501], true), 'a web request with method DO is refused', (string) $do);
+    // the session cookie is HttpOnly + SameSite, and signing in gives a new session id
+    global $tmp;
+    $jar = fn () => preg_match('/\tsite_sess\t(\S+)/', (string) @file_get_contents($tmp . 'cookies-fw.txt'), $m) ? $m[1] : '';
+    fresh('fw');
+    $form = get('fw', '/login/');
+    $before = $jar();
+    ok($before !== '' && stripos($form->headers['set-cookie'] ?? '', 'httponly') !== false
+        && stripos($form->headers['set-cookie'] ?? '', 'samesite=lax') !== false, 'the session cookie is HttpOnly and SameSite=Lax', $form->headers['set-cookie'] ?? '');
+    http('fw', 'POST', '/login/', ['email' => 'admin@example.com', 'password' => 'password', 'csrf' => $form->csrf()]);
+    $after = $jar();
+    ok($after !== '' && $after !== $before, 'signing in gives a new session id');
+    eq(get('fw', '/admin/')->code, 200, 'and the new session is signed in');
+});
+
 t('modules', function () {
     start_server(['SITE_MODULE_SHOP' => 'false', 'SITE_MODULE_BLOG' => 'false', 'SITE_MODULE_CONTACT' => 'false']);
     foreach (['/shop/', '/shop/morning-mug/', '/cart/', '/checkout/', '/blog/', '/blog/feed/', '/contact/'] as $p) {

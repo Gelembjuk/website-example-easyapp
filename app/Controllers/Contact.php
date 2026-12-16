@@ -28,7 +28,7 @@ class Contact extends Base {
     }
     protected function post(string $name = '', string $email = '', string $subject = '', string $body = '', string $website = '')
     {
-        $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+        $ip = $this->request->getClientIp(); // REMOTE_ADDR, or the visitor behind a proxy listed in TRUSTEDPROXIES
         $r = ContactHandler::getInstance($this->context)->submit($name, $email, $subject, $body, $website, $ip);
         if (isset($r['errors'])) {
             return $this->form(compact('name', 'email', 'subject', 'body'), $r['errors']);

@@ -61,18 +61,19 @@ abstract class Base extends \Gelembjuk\EasyApp\Controller {
         if ($e instanceof \Gelembjuk\EasyApp\Exceptions\NotFoundException) {
             $e = new \App\Exceptions\NotFound();
         }
-        if ($e instanceof \Gelembjuk\EasyApp\Exceptions\Exception && $e->getStatusCode() >= 400 && $e->getStatusCode() < 500) {
+        if ($e instanceof \Gelembjuk\EasyApp\Exceptions\UnauthorizedException) {
+            return null;
+        }
+        // the code set on the exception, else its class default (MethodNotAllowedException = 405)
+        $code = $e instanceof \Gelembjuk\EasyApp\Exceptions\Exception ? ((int)$e->getStatusCode() ?: (int)$e->getDefaulStatusCode()) : 0;
+        if ($code >= 400 && $code < 500) {
             if (!$html) {
-                return new ErrorResponse($e->getMessage(), $e, $e->getStatusCode());
+                return new ErrorResponse($e->getMessage(), $e, $code);
             }
-            $code = $e->getStatusCode();
             $title = $code === 404 ? 'Page not found' : ($code === 403 ? 'Not allowed' : 'Something is not right');
             $message = $code === 404 && in_array($e->getMessage(), ['Not found', 'Not Found', ''], true)
                 ? 'There is nothing at this address. It may have moved, or the link has a typo.' : $e->getMessage();
             return $this->errorPage(['code' => $code, 'heading' => $title, 'message' => $message], $title)->withHttpCode($code);
-        }
-        if ($e instanceof \Gelembjuk\EasyApp\Exceptions\UnauthorizedException) {
-            return null;
         }
         // Anything else is a bug or a broken server: log it, show a calm page, keep details for debug mode.
         $this->context->errorLogger->error(get_class($e) . ': ' . $e->getMessage() . ' at ' . $e->getFile() . ':' . $e->getLine());
