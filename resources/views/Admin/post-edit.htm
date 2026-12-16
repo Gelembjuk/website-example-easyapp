@@ -14,7 +14,7 @@
   <label for="body_md">Text <span class="hint">Markdown: ## heading, **bold**, [link](https://…), ![picture](/media/…)</span></label>
   <textarea id="body_md" name="body_md" class="md">{$v.body_md}</textarea>
   <label for="cover">Cover picture</label>
-  {if $v.cover}<p><img class="thumb" src="{$v.cover}" alt=""> <label class="check"><input type="checkbox" name="remove_cover" value="1"> Remove it</label></p>{/if}
+  {if $v.cover}<p><img class="thumb" src="/{$v.cover}" alt=""> <label class="check"><input type="checkbox" name="remove_cover" value="1"> Remove it</label></p>{/if}
   <input id="cover" type="file" name="cover" accept="image/jpeg,image/png,image/webp,image/gif">
   {include file='_shared/error.htm' f='cover'}
   <label for="meta_description">Description for search engines <span class="hint">(else the short text)</span></label>

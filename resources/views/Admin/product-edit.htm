@@ -20,7 +20,7 @@
   <label for="description_md">Description <span class="hint">Markdown</span></label>
   <textarea id="description_md" name="description_md" class="md">{$v.description_md}</textarea>
   <label for="image">Picture <span class="hint">(square looks best; JPEG, PNG, WebP up to 8 MB)</span></label>
-  {if $v.image}<p><img class="thumb" src="{$v.image}" alt=""> <label class="check"><input type="checkbox" name="remove_image" value="1"> Remove it</label></p>{/if}
+  {if $v.image}<p><img class="thumb" src="/{$v.image}" alt=""> <label class="check"><input type="checkbox" name="remove_image" value="1"> Remove it</label></p>{/if}
   <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
   {include file='_shared/error.htm' f='image'}
   <div class="row-3">

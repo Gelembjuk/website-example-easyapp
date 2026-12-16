@@ -173,6 +173,11 @@ function http(string $who, string $method, string $path, array $data = [], array
     if (preg_match('~(<b>)?(Warning|Notice|Deprecated|Fatal error)(</b>)?: .{0,200}~', $body, $m)) {
         ok(false, "PHP $m[2] on $method $path", strip_tags($m[0]));
     }
+    // Every picture, script and link points from the site's root (or elsewhere): a relative one
+    // breaks as soon as the page is one folder deeper (/admin/products/img/... instead of /img/...).
+    if (preg_match_all('~\s(?:src|href)="(?!/|https?:|mailto:|#|data:)([^"]+)"~', $body, $m)) {
+        ok(false, "relative address on $method $path", implode(', ', array_unique($m[1])));
+    }
     return new Res($code, $body, $h);
 }
 function get(string $who, string $path): Res
