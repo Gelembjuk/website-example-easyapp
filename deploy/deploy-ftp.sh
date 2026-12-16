@@ -40,7 +40,8 @@ if [ -n "${DEPLOY_FTP_PUBLIC_PATH:-}" ]; then
     [ -n "${DEPLOY_PATH:-}" ] || die "set DEPLOY_PATH to the site's real path on the server (shown in the hosting panel, e.g. /home/username/site)."
     make_public_index "$DEPLOY_PATH" "$INDEX"
     PUBLIC_STEP="mirror -R $DRY --exclude-glob index.php --exclude '^media/' --verbose=1 '$RELEASE/public' '$DEPLOY_FTP_PUBLIC_PATH';"
-    [ -z "$DRY" ] && PUBLIC_STEP="$PUBLIC_STEP mkdir -p -f '$DEPLOY_FTP_PUBLIC_PATH/media'; put -O '$DEPLOY_FTP_PUBLIC_PATH' '$INDEX' -o index.php;"
+    PUBLIC_STEP="$PUBLIC_STEP mirror -R --only-missing $DRY --verbose=1 '$RELEASE/public/media' '$DEPLOY_FTP_PUBLIC_PATH/media';"
+    [ -z "$DRY" ] && PUBLIC_STEP="$PUBLIC_STEP put -O '$DEPLOY_FTP_PUBLIC_PATH' '$INDEX' -o index.php;"
 fi
 
 echo "==> Uploading over FTP (this takes a while the first time)"
