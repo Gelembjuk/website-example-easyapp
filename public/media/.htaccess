@@ -2,4 +2,10 @@
 <FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh)$">
     Require all denied
 </FilesMatch>
-php_flag engine off
+# Only where PHP runs as an Apache module; elsewhere (PHP-FPM, CGI) php_flag would be an error (500).
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
