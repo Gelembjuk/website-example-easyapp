@@ -49,7 +49,7 @@ function write_env(array $over): string
 {
     global $baseEnv, $tmp, $dbName, $mailDir;
     $vals = array_merge(parse_ini_file($baseEnv), [
-        'BASEURL' => BASE . '/', 'DEVSITE' => 'true', 'DEBUG' => 'false', 'DATABASE_NAME' => $dbName,
+        'BASEURL' => BASE . '/', 'DEVSITE' => 'true', 'DEBUG' => 'true', 'DATABASE_NAME' => $dbName,
         'MAIL_MAILER' => 'file', 'MAIL_DIR' => $mailDir, 'SITE_ADMIN_EMAIL' => 'owner@example.com',
         'SITE_MODULE_BLOG' => 'true', 'SITE_MODULE_SHOP' => 'true', 'SITE_MODULE_CONTACT' => 'true',
         'SHOP_BANK_TRANSFER' => 'true', 'STRIPE_SECRET' => '', 'STRIPE_WEBHOOK_SECRET' => WEBHOOK_SECRET, 'DEPLOY_HOOK_TOKEN' => DEPLOY_TOKEN,
@@ -169,6 +169,10 @@ function http(string $who, string $method, string $path, array $data = [], array
     $body = (string) curl_exec($c);
     $code = (int) curl_getinfo($c, CURLINFO_RESPONSE_CODE);
     curl_close($c);
+    // DEBUG is on for the tests, so PHP shows its warnings in the page: none may appear anywhere.
+    if (preg_match('~(<b>)?(Warning|Notice|Deprecated|Fatal error)(</b>)?: .{0,200}~', $body, $m)) {
+        ok(false, "PHP $m[2] on $method $path", strip_tags($m[0]));
+    }
     return new Res($code, $body, $h);
 }
 function get(string $who, string $path): Res
@@ -387,8 +391,12 @@ t('admin', function () {
     ok($page->has('<strong>jug</strong>') && !$page->has('<script>alert(1)'), 'Markdown is rendered and raw HTML is not let through', $page->body);
     $r = submit('admin', '/admin/products/edit/0/', '/admin/products/edit/0/', ['name' => '', 'price_input' => 'abc']);
     ok($r->code === 200 && $r->has('A name is needed') && $r->has('A price like'), 'a bad product form shows its errors');
-    // an order's status
-    $id = $GLOBALS['last_order'] ?? 0;
+    // an order's status (the order the checkout group placed: placed here first when that group did not run)
+    if (!isset($GLOBALS['last_order'])) {
+        $GLOBALS['groups']['checkout']();
+        login('admin', 'admin@example.com');
+    }
+    $id = $GLOBALS['last_order'];
     $o = one("SELECT * FROM orders WHERE id=" . (int) $id);
     clear_letters();
     submit('admin', "/admin/orders/view/$id/", "/admin/orders/status/$id/", ['to' => 'paid']);

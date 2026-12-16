@@ -6,7 +6,7 @@
   <tbody>{foreach $rows as $p}<tr>
     <td>{if $p.image}<img class="thumb" src="{$p.image}" alt="">{else}<span class="thumb" style="display:block"></span>{/if}</td>
     <td><a href="/admin/products/edit/{$p.id}/">{$p.name}</a>{if $p.featured=='y'} <span class="muted">★</span>{/if}{if $p.sku}<br><span class="muted">{$p.sku}</span>{/if}</td>
-    <td>{$p.category}</td>
+    <td>{$p.category_name}</td>
     <td class="num">{$p.price_txt}</td>
     <td class="num">{if $p.stock < 1}<span class="status status-cancelled">0</span>{else}{$p.stock}{/if}</td>
     <td>{if $p.active=='y'}yes{else}<span class="muted">hidden</span>{/if}</td>
