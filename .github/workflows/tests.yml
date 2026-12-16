@@ -1,0 +1,37 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.3']
+    services:
+      mariadb:
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli, curl, gd, fileinfo, mbstring
+          tools: composer
+      - name: Composer
+        run: composer install --working-dir=src --no-interaction --no-progress
+      - name: Settings
+        run: |
+          cp .env.example .env
+          sed -i 's/^DATABASE_PASSWORD =.*/DATABASE_PASSWORD = root/' .env
+      - name: Tests
+        run: php cli.php test
+      - name: Logs on failure
+        if: failure()
+        run: cat storage/logs/*.txt storage/tmp/tests/server.log 2>/dev/null || true

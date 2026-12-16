@@ -1,0 +1,35 @@
+<div class="admin-head"><h1>{if $v.id}Edit product{else}New product{/if}</h1>{if $v.id}<a href="/shop/{$v.slug}/" target="_blank">View on the site →</a>{/if}</div>
+<form method="post" action="/admin/products/edit/{$v.id}/" enctype="multipart/form-data" class="form admin-form">
+  <input type="hidden" name="csrf" value="{$csrf}">
+  <label for="name">Name</label>
+  <input id="name" name="name" value="{$v.name}" required maxlength="150">
+  {include file='_shared/error.htm' f='name'}
+  <div class="row-3">
+    <div><label for="slug">Address</label><input id="slug" name="slug" value="{$v.slug}" placeholder="made from the name"></div>
+    <div><label for="sku">SKU <span class="hint">(optional)</span></label><input id="sku" name="sku" value="{$v.sku}" maxlength="60"></div>
+    <div><label for="category_id">Category</label>
+      <select id="category_id" name="category_id"><option value="0">—</option>{foreach $categories as $cid => $cname}<option value="{$cid}" {if $v.category_id == $cid}selected{/if}>{$cname}</option>{/foreach}</select></div>
+  </div>
+  <div class="row-3">
+    <div><label for="price_input">Price, {$currency}</label><input id="price_input" name="price_input" value="{$v.price_input}" inputmode="decimal" placeholder="24.00" required>{include file='_shared/error.htm' f='price_input'}</div>
+    <div><label for="compare_input">Old price <span class="hint">(shows «Sale»)</span></label><input id="compare_input" name="compare_input" value="{$v.compare_input}" inputmode="decimal">{include file='_shared/error.htm' f='compare_input'}</div>
+    <div><label for="stock">In stock</label><input id="stock" type="number" name="stock" value="{$v.stock}" min="0">{include file='_shared/error.htm' f='stock'}</div>
+  </div>
+  <label for="summary">One line about it</label>
+  <input id="summary" name="summary" value="{$v.summary}" maxlength="300">
+  <label for="description_md">Description <span class="hint">Markdown</span></label>
+  <textarea id="description_md" name="description_md" class="md">{$v.description_md}</textarea>
+  <label for="image">Picture <span class="hint">(square looks best; JPEG, PNG, WebP up to 8 MB)</span></label>
+  {if $v.image}<p><img class="thumb" src="{$v.image}" alt=""> <label class="check"><input type="checkbox" name="remove_image" value="1"> Remove it</label></p>{/if}
+  <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+  {include file='_shared/error.htm' f='image'}
+  <div class="row-3">
+    <label class="check"><input type="checkbox" name="active" value="1" {if $v.active=='y'}checked{/if}> On sale</label>
+    <label class="check"><input type="checkbox" name="featured" value="1" {if $v.featured=='y'}checked{/if}> On the home page</label>
+    <div><label for="sort">Order</label><input id="sort" type="number" name="sort" value="{$v.sort}"></div>
+  </div>
+  <p class="actions"><button class="btn" type="submit">Save</button></p>
+</form>
+{if $v.id}
+<form method="post" action="/admin/products/delete/{$v.id}/"><input type="hidden" name="csrf" value="{$csrf}"><button class="btn btn-small btn-danger" type="submit" data-confirm="Delete this product? Past orders keep their own copy.">Delete the product</button></form>
+{/if}

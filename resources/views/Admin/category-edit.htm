@@ -1,0 +1,13 @@
+<div class="admin-head"><h1>{if $v.id}Edit category{else}New category{/if}</h1></div>
+<form method="post" action="/admin/categories/edit/{$v.id}/" class="form admin-form">
+  <input type="hidden" name="csrf" value="{$csrf}">
+  <input type="hidden" name="kind" value="{$kind}">
+  {if $error}<p class="flash warn">{$error}</p>{/if}
+  <label for="name">Name</label>
+  <input id="name" name="name" value="{$v.name}" required maxlength="100">
+  <label for="description">Description <span class="hint">(shown on the category's page)</span></label>
+  <input id="description" name="description" value="{$v.description}" maxlength="300">
+  <label for="sort">Order <span class="hint">(smaller first)</span></label>
+  <input id="sort" type="number" name="sort" value="{$v.sort}">
+  <p class="actions"><a class="btn btn-ghost" href="/admin/categories/?kind={$kind}">Cancel</a><button class="btn" type="submit">Save</button></p>
+</form>

@@ -1,0 +1,15 @@
+/.env
+/src/vendor/
+/src/composer.phar
+/storage/logs/*
+/storage/tmp/*
+/storage/template_compile/*
+/storage/mail/
+/public/media/*/
+/build/
+/deploy/deploy.env
+/deploy/.env.production
+.DS_Store
+.idea/
+.vscode/
+!/storage/*/.gitkeep

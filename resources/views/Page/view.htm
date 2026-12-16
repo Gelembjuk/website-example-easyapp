@@ -1,0 +1,8 @@
+<article class="wrap narrow section">
+  {if $page.published != 'y'}<p class="flash warn">Not published: only administrators see this page.</p>{/if}
+  <header class="page-head">
+    <h1>{$page.title}</h1>
+    {if $edit}<p><a class="btn btn-small btn-ghost" href="{$edit}">Edit</a></p>{/if}
+  </header>
+  <div class="prose">{$html nofilter}</div>
+</article>

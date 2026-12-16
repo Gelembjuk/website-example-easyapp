@@ -1,0 +1,15 @@
+<div class="wrap tiny section">
+  <form method="post" action="/login/forgot/" class="form card"><div class="card-body">
+    <h1>Forgot the password?</h1>
+    {if $sent}
+      <p>If this address has an account, a letter with a link is on its way. The link works for 2 hours.</p>
+      <p><a href="/login/">Back to sign in</a></p>
+    {else}
+      <p class="muted">Enter your email and we send you a link to set a new password.</p>
+      <input type="hidden" name="csrf" value="{$csrf}">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button type="submit" class="btn btn-big">Send the link</button>
+    {/if}
+  </div></form>
+</div>

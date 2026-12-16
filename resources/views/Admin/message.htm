@@ -1,0 +1,10 @@
+<div class="admin-head"><h1>{if $m.subject}{$m.subject}{else}Message from {$m.name}{/if}</h1></div>
+<div class="card admin-form"><div class="card-body">
+  <p class="meta">{$m.name} · <a href="mailto:{$m.email}">{$m.email}</a> · {$m.date}</p>
+  <p class="pre">{$m.body}</p>
+</div></div>
+<p class="actions" style="justify-content:flex-start">
+  <a class="btn" href="{$reply}">Reply by email</a>
+  <a class="btn btn-ghost" href="/admin/messages/">← All messages</a>
+</p>
+<form method="post" action="/admin/messages/delete/{$m.id}/"><input type="hidden" name="csrf" value="{$csrf}"><button class="btn btn-small btn-danger" type="submit" data-confirm="Delete this message?">Delete</button></form>

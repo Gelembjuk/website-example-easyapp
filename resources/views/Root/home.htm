@@ -1,0 +1,27 @@
+<section class="hero">
+  <div class="wrap hero-row">
+    <div>
+      <h1>{$SITE}</h1>
+      <p class="lead">{$TAGLINE}</p>
+      <p class="hero-actions">
+        {if $MODULES.shop}<a class="btn" href="/shop/">Visit the shop</a>{/if}
+        {if $MODULES.blog}<a class="btn btn-ghost" href="/blog/">Read the blog</a>{/if}
+      </p>
+    </div>
+    <img class="hero-img" src="/img/demo/hero.svg" alt="" width="420" height="320">
+  </div>
+</section>
+
+{if $products}
+<section class="wrap section">
+  <div class="section-head"><h2>Featured</h2><a href="/shop/">All products →</a></div>
+  <div class="grid grid-4">{foreach $products as $p}{include file='_shared/product-card.htm' p=$p}{/foreach}</div>
+</section>
+{/if}
+
+{if $posts}
+<section class="wrap section">
+  <div class="section-head"><h2>From the blog</h2><a href="/blog/">All posts →</a></div>
+  <div class="grid grid-3">{foreach $posts as $p}{include file='_shared/post-card.htm' p=$p}{/foreach}</div>
+</section>
+{/if}

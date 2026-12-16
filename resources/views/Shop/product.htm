@@ -1,0 +1,34 @@
+<div class="wrap section">
+  {if $hidden}<p class="flash warn">Hidden: this product is not on sale. Only administrators see it.</p>{/if}
+  <nav class="crumbs" aria-label="Breadcrumbs"><a href="/shop/">Shop</a>{if $product.category} / <a href="/shop/category/{$product.category_slug}/">{$product.category}</a>{/if}</nav>
+  <div class="product">
+    <div class="product-img big">{if $product.image}<img src="{$product.image}" alt="{$product.name}">{else}<span class="placeholder" aria-hidden="true">{$product.initial}</span>{/if}</div>
+    <div class="product-info">
+      <h1>{$product.name}</h1>
+      <p class="price big">{$product.price}{if $product.compare} <s class="muted">{$product.compare}</s>{/if}</p>
+      {if $product.summary}<p class="lead">{$product.summary}</p>{/if}
+      {if $product.stock > 0 && !$hidden}
+        <form method="post" action="/cart/add/" class="buy">
+          <input type="hidden" name="csrf" value="{$csrf}">
+          <input type="hidden" name="product" value="{$product.id}">
+          <input type="hidden" name="back" value="/cart/">
+          <label for="qty">Quantity</label>
+          <input id="qty" type="number" name="qty" value="1" min="1" max="{$max}">
+          <button class="btn" type="submit">Add to cart</button>
+        </form>
+        <p class="muted small">{if $product.stock < 5}Only {$product.stock} left.{else}In stock.{/if}</p>
+      {else}
+        <p class="tag tag-out">Sold out</p>
+      {/if}
+      {if $edit}<p><a class="btn btn-small btn-ghost" href="{$edit}">Edit</a></p>{/if}
+      <div class="prose">{$html nofilter}</div>
+      {if $product.sku}<p class="muted small">SKU {$product.sku}</p>{/if}
+    </div>
+  </div>
+  {if $related}
+  <section class="section">
+    <h2>You may also like</h2>
+    <div class="grid grid-4">{foreach $related as $p}{include file='_shared/product-card.htm' p=$p}{/foreach}</div>
+  </section>
+  {/if}
+</div>

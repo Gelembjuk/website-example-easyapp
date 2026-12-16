@@ -1,0 +1,40 @@
+<div class="wrap section">
+  <header class="page-head">
+    <h1>My account</h1>
+    <p class="muted">{$u.email}</p>
+  </header>
+  <div class="account">
+    <section>
+      {if $MODULES.shop}
+      <h2>My orders</h2>
+      {if $orders}
+      <table class="table">
+        <thead><tr><th>Order</th><th>Date</th><th>Status</th><th class="num">Total</th></tr></thead>
+        <tbody>{foreach $orders as $o}<tr><td><a href="/me/order/{$o.id}/">{$o.number}</a></td><td>{$o.date}</td><td><span class="status status-{$o.status}">{$o.status_label}</span></td><td class="num">{$o.total}</td></tr>{/foreach}</tbody>
+      </table>
+      {else}
+        <p class="empty">No orders yet. <a href="/shop/">Visit the shop</a></p>
+      {/if}
+      {/if}
+    </section>
+    <aside>
+      <form method="post" action="/me/name/" class="form card"><div class="card-body">
+        <h2>Name</h2>
+        <input type="hidden" name="csrf" value="{$csrf}">
+        <label for="name" class="sr">Name</label>
+        <input id="name" name="name" value="{$u.name}" required maxlength="100">
+        <button class="btn btn-small" type="submit">Save</button>
+      </div></form>
+      <form method="post" action="/me/password/" class="form card"><div class="card-body">
+        <h2>Password</h2>
+        <input type="hidden" name="csrf" value="{$csrf}">
+        <label for="current">Current password</label>
+        <input id="current" name="current" type="password" autocomplete="current-password" required>
+        <label for="password">New password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="btn btn-small" type="submit">Change</button>
+      </div></form>
+      <form method="post" action="/login/out/"><input type="hidden" name="csrf" value="{$csrf}"><button class="btn btn-ghost" type="submit">Sign out</button></form>
+    </aside>
+  </div>
+</div>

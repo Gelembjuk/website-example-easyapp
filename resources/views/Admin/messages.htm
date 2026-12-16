@@ -1,0 +1,12 @@
+<div class="admin-head"><h1>Messages</h1></div>
+{if $rows}
+<table class="table">
+  <thead><tr><th>From</th><th>Message</th><th>Date</th></tr></thead>
+  <tbody>{foreach $rows as $m}<tr>
+    <td>{if !$m.read_at}<b>{/if}<a href="/admin/messages/view/{$m.id}/">{$m.name}</a>{if !$m.read_at}</b>{/if}<br><span class="muted">{$m.email}</span></td>
+    <td>{if $m.subject}<b>{$m.subject}</b><br>{/if}<span class="muted">{$m.preview}</span></td>
+    <td class="muted">{$m.date}</td>
+  </tr>{/foreach}</tbody>
+</table>
+{include file='_shared/pager.htm'}
+{else}<p class="empty">No messages.</p>{/if}

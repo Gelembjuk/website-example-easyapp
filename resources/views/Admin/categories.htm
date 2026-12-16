@@ -1,0 +1,12 @@
+<div class="admin-head"><h1>{if $kind=='blog'}Blog{else}Shop{/if} categories</h1><a class="btn" href="/admin/categories/edit/0/?kind={$kind}">New category</a></div>
+{if $rows}
+<table class="table">
+  <thead><tr><th>Name</th><th>Address</th><th>Order</th><th></th></tr></thead>
+  <tbody>{foreach $rows as $c}<tr>
+    <td><a href="/admin/categories/edit/{$c.id}/?kind={$kind}">{$c.name}</a><br><span class="muted">{$c.description}</span></td>
+    <td class="muted">/{$kind}/category/{$c.slug}/</td>
+    <td>{$c.sort}</td>
+    <td class="num"><form class="inline-form" method="post" action="/admin/categories/delete/{$c.id}/"><input type="hidden" name="csrf" value="{$csrf}"><input type="hidden" name="kind" value="{$kind}"><button class="link-btn" type="submit" data-confirm="Delete «{$c.name}»? Its {if $kind=='blog'}posts{else}products{/if} stay, without a category.">Delete</button></form></td>
+  </tr>{/foreach}</tbody>
+</table>
+{else}<p class="empty">No categories yet.</p>{/if}

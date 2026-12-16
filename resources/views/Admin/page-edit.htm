@@ -1,0 +1,23 @@
+<div class="admin-head"><h1>{if $v.id}Edit page{else}New page{/if}</h1>{if $v.id}<a href="/{$v.slug}/" target="_blank">View on the site →</a>{/if}</div>
+<form method="post" action="/admin/pages/edit/{$v.id}/" class="form admin-form">
+  <input type="hidden" name="csrf" value="{$csrf}">
+  <div class="row-2">
+    <div><label for="title">Title</label><input id="title" name="title" value="{$v.title}" required maxlength="150">{include file='_shared/error.htm' f='title'}</div>
+    <div><label for="slug">Address</label><input id="slug" name="slug" value="{$v.slug}" placeholder="made from the title"><p class="hint">/<b>this-part</b>/</p>{include file='_shared/error.htm' f='slug'}</div>
+  </div>
+  <label for="body_md">Text <span class="hint">Markdown</span></label>
+  <textarea id="body_md" name="body_md" class="md">{$v.body_md}</textarea>
+  <label for="meta_description">Description for search engines</label>
+  <input id="meta_description" name="meta_description" value="{$v.meta_description}" maxlength="300">
+  <div class="row-3">
+    <label class="check"><input type="checkbox" name="published" value="1" {if $v.published=='y'}checked{/if}> Published</label>
+    <label class="check"><input type="checkbox" name="in_menu" value="1" {if $v.in_menu=='y'}checked{/if}> In the top menu</label>
+    <label class="check"><input type="checkbox" name="in_footer" value="1" {if $v.in_footer=='y'}checked{/if}> In the footer</label>
+  </div>
+  <label for="sort">Order in the menus <span class="hint">(smaller first)</span></label>
+  <input id="sort" type="number" name="sort" value="{$v.sort}" style="max-width:120px">
+  <p class="actions"><button class="btn" type="submit">Save</button></p>
+</form>
+{if $v.id}
+<form method="post" action="/admin/pages/delete/{$v.id}/"><input type="hidden" name="csrf" value="{$csrf}"><button class="btn btn-small btn-danger" type="submit" data-confirm="Delete this page?">Delete the page</button></form>
+{/if}

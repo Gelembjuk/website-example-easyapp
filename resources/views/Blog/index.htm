@@ -1,0 +1,18 @@
+<div class="wrap section">
+  <header class="page-head">
+    <h1>{if $category}{$category.name}{else}Blog{/if}</h1>
+    {if $category && $category.description}<p class="lead">{$category.description}</p>{/if}
+  </header>
+  {if $categories}
+  <nav class="chips" aria-label="Categories">
+    <a href="/blog/" {if !$category}aria-current="page"{/if}>All</a>
+    {foreach $categories as $c}<a href="/blog/category/{$c.slug}/" {if $category && $category.id == $c.id}aria-current="page"{/if}>{$c.name}</a>{/foreach}
+  </nav>
+  {/if}
+  {if $posts}
+    <div class="grid grid-3">{foreach $posts as $p}{include file='_shared/post-card.htm' p=$p}{/foreach}</div>
+    {include file='_shared/pager.htm'}
+  {else}
+    <p class="empty">No posts here yet.</p>
+  {/if}
+</div>

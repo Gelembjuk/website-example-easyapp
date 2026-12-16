@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{$TITLE}</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css?{$ASSETV}">
+</head>
+<body>
+<div class="admin">
+  <nav class="admin-side" aria-label="Admin">
+    <a class="brand" href="/">{$SITE}</a>
+    <a href="/admin/" {if $SECTION=='dashboard'}aria-current="page"{/if}>Dashboard</a>
+    {if $MODULES.shop}
+      <a href="/admin/orders/" {if $SECTION=='orders'}aria-current="page"{/if}>Orders{if $ADMIN_PENDING} <span class="badge">{$ADMIN_PENDING}</span>{/if}</a>
+      <a href="/admin/products/" {if $SECTION=='products'}aria-current="page"{/if}>Products</a>
+      <a href="/admin/categories/?kind=shop" {if $SECTION=='shop-categories'}aria-current="page"{/if}>Shop categories</a>
+    {/if}
+    {if $MODULES.blog}
+      <a href="/admin/posts/" {if $SECTION=='posts'}aria-current="page"{/if}>Blog posts</a>
+      <a href="/admin/categories/?kind=blog" {if $SECTION=='blog-categories'}aria-current="page"{/if}>Blog categories</a>
+    {/if}
+    <a href="/admin/pages/" {if $SECTION=='pages'}aria-current="page"{/if}>Pages</a>
+    {if $MODULES.contact}<a href="/admin/messages/" {if $SECTION=='messages'}aria-current="page"{/if}>Messages{if $ADMIN_UNREAD} <span class="badge">{$ADMIN_UNREAD}</span>{/if}</a>{/if}
+    <a href="/admin/users/" {if $SECTION=='users'}aria-current="page"{/if}>Users</a>
+    <div class="side-foot">
+      <a href="/">← The site</a>
+      <form method="post" action="/login/out/"><input type="hidden" name="csrf" value="{$CSRF}"><button class="link-btn" style="color:#EDE6DC;padding:8px 12px" type="submit">Sign out</button></form>
+    </div>
+  </nav>
+  <main class="admin-main" id="main">
+    {if $FLASH}<p class="flash" role="status">{$FLASH}</p>{/if}
+    {$INNERCONTENTS nofilter}
+  </main>
+</div>
+<script src="/js/site.js?{$ASSETV}" defer></script>
+</body>
+</html>

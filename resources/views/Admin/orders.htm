@@ -1,0 +1,23 @@
+<div class="admin-head"><h1>Orders</h1></div>
+<nav class="chips" aria-label="Status">
+  <a href="/admin/orders/" {if !$status}aria-current="page"{/if}>All</a>
+  {foreach $statuses as $k => $label}<a href="/admin/orders/?status={$k}" {if $status==$k}aria-current="page"{/if}>{$label}{if isset($counts[$k])} ({$counts[$k]}){/if}</a>{/foreach}
+</nav>
+<form class="filters" method="get" action="/admin/orders/">
+  <input type="hidden" name="status" value="{$status}">
+  <input type="search" name="q" value="{$q}" placeholder="Number, name or email" aria-label="Search"><button class="btn btn-small" type="submit">Search</button>
+</form>
+{if $rows}
+<table class="table">
+  <thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th>Status</th><th class="num">Total</th></tr></thead>
+  <tbody>{foreach $rows as $o}<tr>
+    <td><a href="/admin/orders/view/{$o.id}/">{$o.number}</a></td>
+    <td>{$o.name}<br><span class="muted">{$o.email}</span></td>
+    <td class="muted">{$o.date}</td>
+    <td>{if $o.payment=='card'}Card{else}Bank{/if}</td>
+    <td><span class="status status-{$o.status}">{$o.status_label}</span></td>
+    <td class="num">{$o.total_txt}</td>
+  </tr>{/foreach}</tbody>
+</table>
+{include file='_shared/pager.htm'}
+{else}<p class="empty">No orders here.</p>{/if}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{$TITLE}</title>
+<meta name="description" content="{$DESCRIPTION}">
+{if $NOINDEX}<meta name="robots" content="noindex">{else}<link rel="canonical" href="{$CANONICAL}">{/if}
+<meta property="og:title" content="{$TITLE}">
+<meta property="og:description" content="{$DESCRIPTION}">
+<meta property="og:site_name" content="{$SITE}">
+<meta property="og:type" content="{if $OG_TYPE}{$OG_TYPE}{else}website{/if}">
+<meta property="og:url" content="{$CANONICAL}">
+{if $OG_IMAGE}<meta property="og:image" content="{$OG_IMAGE}">{/if}
+<meta name="twitter:card" content="{if $OG_IMAGE}summary_large_image{else}summary{/if}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{if $MODULES.blog}<link rel="alternate" type="application/rss+xml" title="{$SITE}" href="/blog/feed/">{/if}
+<link rel="stylesheet" href="/css/site.css?{$ASSETV}">
+{if $JSONLD}<script type="application/ld+json">{$JSONLD nofilter}</script>{/if}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/">{$SITE}</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+    <nav class="nav" aria-label="Main">
+      {if $MODULES.shop}<a href="/shop/" {if $SECTION=='shop'}aria-current="page"{/if}>Shop</a>{/if}
+      {if $MODULES.blog}<a href="/blog/" {if $SECTION=='blog'}aria-current="page"{/if}>Blog</a>{/if}
+      {foreach $MENU_PAGES as $p}<a href="/{$p.slug}/" {if $SECTION=="page-{$p.slug}"}aria-current="page"{/if}>{$p.title}</a>{/foreach}
+      {if $MODULES.contact}<a href="/contact/" {if $SECTION=='contact'}aria-current="page"{/if}>Contact</a>{/if}
+    </nav>
+    <div class="top-tools">
+      {if $MODULES.shop}<a class="cart-link" href="/cart/" aria-label="Cart, {$CART_COUNT} items">Cart{if $CART_COUNT} <span class="badge">{$CART_COUNT}</span>{/if}</a>{/if}
+      {if $ME}
+        {if $ME.admin}<a href="/admin/">Admin</a>{/if}
+        <a href="/me/" {if $SECTION=='me'}aria-current="page"{/if}>Account</a>
+      {else}
+        <a href="/login/?back={$HERE|escape:'url'}">Sign in</a>
+      {/if}
+    </div>
+  </div>
+</header>
+{if $ME && !$ME.confirmed}<div class="notice-bar"><div class="wrap">Please confirm your email <strong>{$ME.email}</strong>: the link is in our letter.
+  <form method="post" action="/me/confirm/" class="inline"><input type="hidden" name="csrf" value="{$CSRF}"><button class="link-btn" type="submit">Send it again</button></form></div></div>{/if}
+<main id="main">
+{if $FLASH}<div class="wrap"><p class="flash" role="status">{$FLASH}</p></div>{/if}
+{$INNERCONTENTS nofilter}
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <p class="foot-brand">{$SITE}</p>
+      <p class="muted">{$TAGLINE}</p>
+    </div>
+    <nav aria-label="Footer">
+      {foreach $FOOTER_PAGES as $p}<a href="/{$p.slug}/">{$p.title}</a>{/foreach}
+      {if $MODULES.contact}<a href="/contact/">Contact</a>{/if}
+      {if $MODULES.blog}<a href="/blog/feed/">RSS</a>{/if}
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">© {$YEAR} {$SITE}</div>
+</footer>
+<script src="/js/site.js?{$ASSETV}" defer></script>
+</body>
+</html>

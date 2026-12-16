@@ -1,0 +1,27 @@
+<div class="wrap section">
+  <header class="page-head">
+    <h1>{if $category}{$category.name}{else}Shop{/if}</h1>
+    {if $category && $category.description}<p class="lead">{$category.description}</p>{/if}
+  </header>
+  {if $categories}
+  <nav class="chips" aria-label="Categories">
+    <a href="/shop/" {if !$category}aria-current="page"{/if}>All</a>
+    {foreach $categories as $c}<a href="/shop/category/{$c.slug}/" {if $category && $category.id == $c.id}aria-current="page"{/if}>{$c.name}</a>{/foreach}
+  </nav>
+  {/if}
+  <form class="filters" method="get" action="{$base}" role="search">
+    <label class="sr" for="q">Search</label>
+    <input id="q" type="search" name="q" value="{$f.q}" placeholder="Search products">
+    <label class="sr" for="sort">Sort</label>
+    <select id="sort" name="sort">{foreach $sorts as $k => $label}<option value="{$k}" {if $f.sort == $k}selected{/if}>{$label}</option>{/foreach}</select>
+    <label class="check"><input type="checkbox" name="stock" value="1" {if $f.stock}checked{/if}> In stock</label>
+    <button class="btn btn-small" type="submit">Show</button>
+  </form>
+  {if $products}
+    <p class="muted small">{$total} product{if $total != 1}s{/if}</p>
+    <div class="grid grid-4">{foreach $products as $p}{include file='_shared/product-card.htm' p=$p}{/foreach}</div>
+    {include file='_shared/pager.htm'}
+  {else}
+    <p class="empty">Nothing found.{if $f.q || $f.stock} <a href="{$base}">Show everything</a>{/if}</p>
+  {/if}
+</div>

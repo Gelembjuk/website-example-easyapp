@@ -1,0 +1,23 @@
+<div class="wrap narrow section">
+  <header class="page-head">
+    <h1>Contact</h1>
+    <p class="lead">Questions, custom orders, anything else: write to us and we answer by email.</p>
+  </header>
+  <form method="post" action="/contact/" class="form card"><div class="card-body">
+    <input type="hidden" name="csrf" value="{$csrf}">
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{$v.name}" required maxlength="100" autocomplete="name" {if isset($errors.name)}aria-invalid="true" aria-describedby="err-name"{/if}>
+    {include file='_shared/error.htm' f='name'}
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{$v.email}" required autocomplete="email" {if isset($errors.email)}aria-invalid="true" aria-describedby="err-email"{/if}>
+    {include file='_shared/error.htm' f='email'}
+    <label for="subject">Subject <span class="muted">(optional)</span></label>
+    <input id="subject" name="subject" value="{$v.subject}" maxlength="200">
+    {include file='_shared/error.htm' f='subject'}
+    <label for="body">Message</label>
+    <textarea id="body" name="body" rows="7" required maxlength="5000" {if isset($errors.body)}aria-invalid="true" aria-describedby="err-body"{/if}>{$v.body}</textarea>
+    {include file='_shared/error.htm' f='body'}
+    <button class="btn" type="submit">Send</button>
+  </div></form>
+</div>

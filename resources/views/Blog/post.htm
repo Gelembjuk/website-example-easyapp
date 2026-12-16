@@ -1,0 +1,11 @@
+<article class="wrap narrow section">
+  {if $state}<p class="flash warn">{if $state=='draft'}A draft: only administrators see it.{else}Scheduled: it appears on {$post.date}. Only administrators see it now.{/if}</p>{/if}
+  <header class="page-head">
+    <p class="meta">{if $post.date}<time datetime="{$post.iso}">{$post.date}</time>{/if}{if $post.category} · <a href="/blog/category/{$post.category_slug}/">{$post.category}</a>{/if}{if $post.author} · {$post.author}{/if}</p>
+    <h1>{$post.title}</h1>
+    {if $edit}<p><a class="btn btn-small btn-ghost" href="{$edit}">Edit</a></p>{/if}
+  </header>
+  {if $post.cover}<img class="post-hero" src="{$post.cover}" alt="">{/if}
+  <div class="prose">{$html nofilter}</div>
+  <p class="back"><a href="/blog/">← All posts</a></p>
+</article>

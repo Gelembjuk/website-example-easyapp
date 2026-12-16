@@ -1,0 +1,15 @@
+<div class="admin-head"><h1>Blog posts</h1><a class="btn" href="/admin/posts/edit/0/">New post</a></div>
+<form class="filters" method="get" action="/admin/posts/"><input type="search" name="q" value="{$q}" placeholder="Search titles" aria-label="Search"><button class="btn btn-small" type="submit">Search</button></form>
+{if $rows}
+<table class="table">
+  <thead><tr><th>Title</th><th>Category</th><th>State</th><th>Date</th><th></th></tr></thead>
+  <tbody>{foreach $rows as $p}<tr>
+    <td><a href="/admin/posts/edit/{$p.id}/">{$p.title}</a></td>
+    <td>{$p.category}</td>
+    <td><span class="status {if $p.state=='published'}status-completed{elseif $p.state=='scheduled'}status-paid{else}status-pending{/if}">{$p.state}</span></td>
+    <td class="muted">{$p.date}</td>
+    <td class="num"><a href="/blog/{$p.slug}/" target="_blank">View</a></td>
+  </tr>{/foreach}</tbody>
+</table>
+{include file='_shared/pager.htm'}
+{else}<p class="empty">No posts{if $q} found{/if}.</p>{/if}

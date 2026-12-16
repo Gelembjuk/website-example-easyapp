@@ -1,0 +1,39 @@
+<div class="wrap narrow section">
+  <header class="page-head">
+    <p class="meta">{$order.date}</p>
+    <h1>Order {$order.number}</h1>
+    <p><span class="status status-{$order.status}">{$order.status_label}</span></p>
+  </header>
+  {if $bank}
+  <div class="card highlight"><div class="card-body">
+    <h2>Please pay by bank transfer</h2>
+    <p>Transfer <strong>{$order.total_txt}</strong> with the reference <strong>{$order.number}</strong> to:</p>
+    <p class="pre">{$bank}</p>
+    <p class="muted">We send the order as soon as the money arrives.</p>
+  </div></div>
+  {/if}
+  {if $can_pay}
+  <form method="post" action="/order/{$token}/" class="card highlight"><div class="card-body">
+    <input type="hidden" name="csrf" value="{$csrf}">
+    <p>This order waits for the card payment.</p>
+    <button class="btn" type="submit">Pay {$order.total_txt} by card</button>
+  </div></form>
+  {/if}
+  <table class="table">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th class="num">Total</th></tr></thead>
+    <tbody>{foreach $items as $i}<tr><td>{$i.name}</td><td>{$i.unit}</td><td>{$i.qty}</td><td class="num">{$i.line}</td></tr>{/foreach}</tbody>
+    <tfoot>
+      <tr><td colspan="3">Subtotal</td><td class="num">{$order.subtotal_txt}</td></tr>
+      <tr><td colspan="3">Shipping</td><td class="num">{$order.shipping_txt}</td></tr>
+      <tr class="total"><td colspan="3">Total</td><td class="num">{$order.total_txt}</td></tr>
+    </tfoot>
+  </table>
+  <div class="row-2">
+    <div><h2>Delivery</h2><p class="pre">{$order.name}
+{$order.address}
+{$order.postcode} {$order.city}
+{$order.country_name}</p></div>
+    <div><h2>Payment</h2><p>{$order.payment_label}</p>{if $order.note}<h2>Note</h2><p class="pre">{$order.note}</p>{/if}</div>
+  </div>
+  <p class="back">{if isset($mine)}<a href="/me/">← My account</a>{else}<a href="/shop/">← Back to the shop</a>{/if}</p>
+</div>

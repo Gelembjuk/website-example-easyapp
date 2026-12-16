@@ -1,0 +1,23 @@
+{
+    "name": "gelembjuk/website-example-easyapp",
+    "description": "A small complete website (blog, shop, pages, contact form, admin) on Gelembjuk EasyApp, for ordinary PHP + MySQL hosting",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-mysqli": "*",
+        "ext-mbstring": "*",
+        "ext-curl": "*",
+        "gelembjuk/php-easy-app": "^v0.3",
+        "gelembjuk/db": "^2.0",
+        "smarty/smarty": "^5.4",
+        "monolog/monolog": "^3.9",
+        "phpmailer/phpmailer": "^7.5",
+        "league/commonmark": "^2.6"
+    },
+    "config": {
+        "platform": {
+            "php": "8.1.17"
+        },
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,36 @@
+<div class="admin-head"><h1>Dashboard</h1></div>
+<div class="stats">
+  {if $shop}
+  <div class="stat"><a href="/admin/orders/?status=pending"><b>{if isset($by_status.pending)}{$by_status.pending}{else}0{/if}</b>orders waiting for payment</a></div>
+  <div class="stat"><a href="/admin/orders/?status=paid"><b>{if isset($by_status.paid)}{$by_status.paid}{else}0{/if}</b>paid, to be sent</a></div>
+  <div class="stat"><b>{$revenue}</b>paid in the last 30 days</div>
+  {/if}
+  {if $contact}<div class="stat"><a href="/admin/messages/"><b>{$unread}</b>unread messages</a></div>{/if}
+  {if $blog}<div class="stat"><a href="/admin/posts/"><b>{$posts}</b>published posts</a></div>{/if}
+</div>
+{if $shop}
+<div class="row-2">
+  <section>
+    <h2>Latest orders</h2>
+    {if $recent}
+    <table class="table">
+      <tbody>{foreach $recent as $o}<tr><td><a href="/admin/orders/view/{$o.id}/">{$o.number}</a><br><span class="muted">{$o.name}</span></td><td><span class="status status-{$o.status}">{$o.status_label}</span></td><td class="num">{$o.total_txt}</td></tr>{/foreach}</tbody>
+    </table>
+    {else}<p class="empty">No orders yet.</p>{/if}
+  </section>
+  <section>
+    <h2>Running low</h2>
+    {if $low}
+    <table class="table">
+      <tbody>{foreach $low as $p}<tr><td><a href="/admin/products/edit/{$p.id}/">{$p.name}</a></td><td class="num">{if $p.stock < 1}<span class="status status-cancelled">sold out</span>{else}{$p.stock} left{/if}</td></tr>{/foreach}</tbody>
+    </table>
+    {else}<p class="empty">Everything is in stock.</p>{/if}
+  </section>
+</div>
+{/if}
+{if $contact && $messages}
+<section>
+  <h2>New messages</h2>
+  <table class="table"><tbody>{foreach $messages as $m}<tr><td><a href="/admin/messages/view/{$m.id}/">{$m.name}</a></td><td>{if $m.subject}{$m.subject}{else}<span class="muted">{$m.body|truncate:80}</span>{/if}</td></tr>{/foreach}</tbody></table>
+</section>
+{/if}

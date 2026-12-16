@@ -1,0 +1,10 @@
+<div class="wrap section">
+  <h1>Local mail</h1>
+  <p class="muted">The letters the site "sent" on this computer (MAIL_MAILER = file). Only here: DEVSITE is true.</p>
+  {if $letters}
+  <table class="table">
+    <thead><tr><th>When</th><th>To</th><th>Subject</th></tr></thead>
+    <tbody>{foreach $letters as $l}<tr><td>{$l.when}</td><td>{$l.to}</td><td><a href="/devmail/?f={$l.file|escape:'url'}" target="_blank">{$l.subject}</a></td></tr>{/foreach}</tbody>
+  </table>
+  {else}<p class="empty">No letters yet.</p>{/if}
+</div>

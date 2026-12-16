@@ -1,0 +1,3 @@
+# The web server should show only public/ (see docs/DEPLOY.md). If the whole project ever lands
+# in the folder the domain shows, this keeps the code and .env from being downloaded.
+Require all denied

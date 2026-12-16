@@ -1,0 +1,16 @@
+<div class="wrap tiny section">
+  <form method="post" action="/login/reset/" class="form card"><div class="card-body">
+    <h1>A new password</h1>
+    {if !$ok}
+      <p>This link does not work any more: it is older than 2 hours or was already used.</p>
+      <p><a href="/login/forgot/">Ask for a new link</a></p>
+    {else}
+      {if $error}<p class="flash warn" role="alert">{$error}</p>{/if}
+      <input type="hidden" name="csrf" value="{$csrf}">
+      <input type="hidden" name="t" value="{$t}">
+      <label for="password">New password <span class="muted">(8 characters or more)</span></label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <button type="submit" class="btn btn-big">Save and sign in</button>
+    {/if}
+  </div></form>
+</div>

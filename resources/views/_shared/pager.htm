@@ -1,0 +1,7 @@
+{if $pager}
+<nav class="pager" aria-label="Pages">
+  {if $pager.prev}<a href="{$pager.prev}" rel="prev">← Previous</a>{/if}
+  {foreach $pager.links as $l}{if $l.n == 0}<span class="gap">…</span>{elseif $l.on}<span class="on" aria-current="page">{$l.n}</span>{else}<a href="{$l.url}">{$l.n}</a>{/if}{/foreach}
+  {if $pager.next}<a href="{$pager.next}" rel="next">Next →</a>{/if}
+</nav>
+{/if}

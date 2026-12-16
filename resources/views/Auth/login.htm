@@ -1,0 +1,15 @@
+<div class="wrap tiny section">
+  <form method="post" action="/login/" class="form card"><div class="card-body">
+    <h1>Sign in</h1>
+    {if $error}<p class="flash warn" role="alert">{$error}</p>{/if}
+    <input type="hidden" name="csrf" value="{$csrf}">
+    {if $back}<input type="hidden" name="back" value="{$back}">{/if}
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required value="{$email}">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" class="btn btn-big">Sign in</button>
+    <p class="small"><a href="/login/forgot/">Forgot the password?</a></p>
+    <p class="small muted">No account yet? <a href="/register/{if $back}?back={$back|escape:'url'}{/if}">Create one</a></p>
+  </div></form>
+</div>

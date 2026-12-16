@@ -1,0 +1,12 @@
+<div class="admin-head"><h1>Pages</h1><a class="btn" href="/admin/pages/edit/0/">New page</a></div>
+{if $rows}
+<table class="table">
+  <thead><tr><th>Title</th><th>Address</th><th>Shown in</th><th>Published</th></tr></thead>
+  <tbody>{foreach $rows as $p}<tr>
+    <td><a href="/admin/pages/edit/{$p.id}/">{$p.title}</a></td>
+    <td><a class="muted" href="/{$p.slug}/" target="_blank">/{$p.slug}/</a></td>
+    <td>{if $p.in_menu=='y'}menu {/if}{if $p.in_footer=='y'}footer{/if}</td>
+    <td>{if $p.published=='y'}yes{else}<span class="muted">no</span>{/if}</td>
+  </tr>{/foreach}</tbody>
+</table>
+{else}<p class="empty">No pages yet.</p>{/if}

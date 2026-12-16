@@ -1,0 +1,63 @@
+<div class="wrap section">
+  <h1>Checkout</h1>
+  {if isset($errors.cart)}<p class="flash warn">{$errors.cart} <a href="/cart/">Open the cart</a></p>{/if}
+  <div class="checkout">
+    <form method="post" action="/checkout/" class="form" novalidate>
+      <input type="hidden" name="csrf" value="{$csrf}">
+      <fieldset>
+        <legend>Contact</legend>
+        <label for="name">Name</label>
+        <input id="name" name="name" value="{$v.name}" required maxlength="100" autocomplete="name" {if isset($errors.name)}aria-invalid="true" aria-describedby="err-name"{/if}>
+        {include file='_shared/error.htm' f='name'}
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{$v.email}" required autocomplete="email" {if isset($errors.email)}aria-invalid="true" aria-describedby="err-email"{/if}>
+        {include file='_shared/error.htm' f='email'}
+        <label for="phone">Phone <span class="muted">(optional, for the courier)</span></label>
+        <input id="phone" name="phone" type="tel" value="{$v.phone}" maxlength="40" autocomplete="tel">
+      </fieldset>
+      <fieldset>
+        <legend>Delivery</legend>
+        <label for="address">Street and house</label>
+        <input id="address" name="address" value="{$v.address}" required autocomplete="street-address" {if isset($errors.address)}aria-invalid="true" aria-describedby="err-address"{/if}>
+        {include file='_shared/error.htm' f='address'}
+        <div class="row-2">
+          <div><label for="postcode">Postcode</label>
+          <input id="postcode" name="postcode" value="{$v.postcode}" required autocomplete="postal-code" {if isset($errors.postcode)}aria-invalid="true" aria-describedby="err-postcode"{/if}>
+          {include file='_shared/error.htm' f='postcode'}</div>
+          <div><label for="city">City</label>
+          <input id="city" name="city" value="{$v.city}" required autocomplete="address-level2" {if isset($errors.city)}aria-invalid="true" aria-describedby="err-city"{/if}>
+          {include file='_shared/error.htm' f='city'}</div>
+        </div>
+        <label for="country">Country</label>
+        <select id="country" name="country" required autocomplete="country">
+          <option value="">Choose…</option>
+          {foreach $countries as $code => $cname}<option value="{$code}" {if $v.country == $code}selected{/if}>{$cname}</option>{/foreach}
+        </select>
+        {include file='_shared/error.htm' f='country'}
+        <label for="note">A note for us <span class="muted">(optional)</span></label>
+        <textarea id="note" name="note" rows="3" maxlength="1000">{$v.note}</textarea>
+      </fieldset>
+      <fieldset>
+        <legend>Payment</legend>
+        {foreach $methods as $key => $label}
+          <label class="check"><input type="radio" name="payment" value="{$key}" {if $v.payment == $key}checked{/if}> {$label}</label>
+        {foreachelse}
+          <p class="flash warn">No payment method is switched on. The shop owner needs to set SHOP_BANK_TRANSFER or STRIPE_SECRET.</p>
+        {/foreach}
+        {include file='_shared/error.htm' f='payment'}
+      </fieldset>
+      <button class="btn btn-big" type="submit">Place the order</button>
+      <p class="muted small">You will get an email with your order and a link to it.</p>
+    </form>
+    <aside class="summary card">
+      <div class="card-body">
+        <h2>Your order</h2>
+        <ul class="summary-lines">{foreach $cart.lines as $l}<li><span>{$l.qty} × {$l.product.name}</span><span>{$l.line}</span></li>{/foreach}</ul>
+        <p class="sum"><span>Subtotal</span><span>{$subtotal}</span></p>
+        <p class="sum"><span>Shipping</span><span>{$shipping}</span></p>
+        <p class="sum total"><span>Total</span><span>{$total}</span></p>
+        <p><a href="/cart/">Change the cart</a></p>
+      </div>
+    </aside>
+  </div>
+</div>

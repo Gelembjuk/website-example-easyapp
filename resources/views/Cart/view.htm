@@ -1,0 +1,35 @@
+<div class="wrap section">
+  <h1>Cart</h1>
+  {foreach $cart.problems as $pr}<p class="flash warn">{$pr}</p>{/foreach}
+  {if $cart.lines}
+  <form method="post" action="/cart/update/">
+    <input type="hidden" name="csrf" value="{$csrf}">
+    <table class="table cart">
+      <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th class="num">Total</th><th></th></tr></thead>
+      <tbody>
+      {foreach $cart.lines as $l}
+        <tr>
+          <td><a href="/shop/{$l.product.slug}/">{$l.product.name}</a></td>
+          <td>{$l.product.price}</td>
+          <td><label class="sr" for="q{$l.product.id}">Quantity</label><input id="q{$l.product.id}" class="qty" type="number" name="qty[{$l.product.id}]" value="{$l.qty}" min="0" max="{$l.max}"></td>
+          <td class="num">{$l.line}</td>
+          <td><button class="link-btn" type="submit" name="remove" value="{$l.product.id}" formaction="/cart/remove/?product={$l.product.id}">Remove</button></td>
+        </tr>
+      {/foreach}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">Subtotal</td><td class="num">{$subtotal}</td><td></td></tr>
+        <tr><td colspan="3">Shipping</td><td class="num">{$shipping}</td><td></td></tr>
+        <tr class="total"><td colspan="3">Total</td><td class="num">{$total}</td><td></td></tr>
+      </tfoot>
+    </table>
+    {if $free_note}<p class="muted">{$free_note}</p>{/if}
+    <p class="actions">
+      <button class="btn btn-ghost" type="submit">Update cart</button>
+      <a class="btn" href="/checkout/">Checkout</a>
+    </p>
+  </form>
+  {else}
+    <p class="empty">Your cart is empty. <a href="/shop/">Visit the shop</a></p>
+  {/if}
+</div>

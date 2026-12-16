@@ -1,0 +1,47 @@
+<div class="admin-head"><h1>Order {$order.number}</h1><span class="status status-{$order.status}">{$order.status_label}</span></div>
+<div class="row-2">
+  <section>
+    <table class="table">
+      <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th class="num">Total</th></tr></thead>
+      <tbody>{foreach $items as $i}<tr><td>{if $i.product_id}<a href="/admin/products/edit/{$i.product_id}/">{$i.name}</a>{else}{$i.name}{/if}{if $i.sku}<br><span class="muted">{$i.sku}</span>{/if}</td><td>{$i.unit}</td><td>{$i.qty}</td><td class="num">{$i.line}</td></tr>{/foreach}</tbody>
+      <tfoot>
+        <tr><td colspan="3">Subtotal</td><td class="num">{$order.subtotal_txt}</td></tr>
+        <tr><td colspan="3">Shipping</td><td class="num">{$order.shipping_txt}</td></tr>
+        <tr class="total"><td colspan="3">Total</td><td class="num">{$order.total_txt}</td></tr>
+      </tfoot>
+    </table>
+    {if $next}
+    <div class="card"><div class="card-body">
+      <h2>Change the status</h2>
+      <p class="muted small">«Paid» and «Shipped» email the customer. «Cancelled» puts the pieces back in stock.</p>
+      {foreach $next as $k => $label}
+        <form class="inline-form" method="post" action="/admin/orders/status/{$order.id}/"><input type="hidden" name="csrf" value="{$csrf}"><input type="hidden" name="to" value="{$k}">
+          <button class="btn btn-small {if $k=='cancelled'}btn-danger{/if}" type="submit" {if $k=='cancelled'}data-confirm="Cancel order {$order.number}?"{/if}>{$label}</button></form>
+      {/foreach}
+    </div></div>
+    {/if}
+    <form method="post" action="/admin/orders/note/{$order.id}/" class="form card"><div class="card-body">
+      <h2>Note for admins</h2>
+      <input type="hidden" name="csrf" value="{$csrf}">
+      <label for="admin_note" class="sr">Note</label>
+      <textarea id="admin_note" name="admin_note" rows="3" maxlength="1000">{$order.admin_note}</textarea>
+      <button class="btn btn-small" type="submit">Save the note</button>
+    </div></form>
+  </section>
+  <section>
+    <div class="card"><div class="card-body">
+      <h2>Customer</h2>
+      <p>{$order.name}<br><a href="mailto:{$order.email}">{$order.email}</a>{if $order.phone}<br>{$order.phone}{/if}</p>
+      <p class="muted small">{if $customer}Account: {$customer.email}{else}Bought without an account{/if}</p>
+      <h2>Delivery</h2>
+      <p class="pre">{$order.address}
+{$order.postcode} {$order.city}
+{$order.country_name}</p>
+      {if $order.note}<h2>Customer's note</h2><p class="pre">{$order.note}</p>{/if}
+      <h2>Payment</h2>
+      <p>{$order.payment_label}{if $paid_at}<br><span class="muted">paid {$paid_at}</span>{/if}{if $order.stripe_payment && $order.stripe_payment != 'manual'}<br><span class="muted small">{$order.stripe_payment}</span>{/if}</p>
+      <p class="muted small">Placed {$order.date}</p>
+    </div></div>
+  </section>
+</div>
+<p><a href="/admin/orders/">← All orders</a></p>
